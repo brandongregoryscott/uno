@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!apps/api
+!packages
+**/node_modules
+**/dist
+**/*.test.ts
+**/test-utils.ts

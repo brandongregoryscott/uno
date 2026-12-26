@@ -1,0 +1,43 @@
+services:
+    api:
+        build:
+            context: .
+            dockerfile: Dockerfile.api
+        ports:
+            - "3638:3638"
+        env_file: .env
+        environment:
+            - PORT=3638
+            - METRICS_HOST=0.0.0.0
+            - METRICS_PORT=9464
+            - SOURCE_COMMIT=${SOURCE_COMMIT:-}
+        networks:
+            default:
+            observability:
+                aliases:
+                    - uno-api-metrics
+        healthcheck:
+            test: ["CMD", "curl", "-f", "http://localhost:3638/health"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        restart: always
+
+    tunnel:
+        image: tuns-tunnel:latest # built locally on the host from the tuns-tunnel repo
+        pull_policy: never
+        environment:
+            - TUNS_NAME=uno-api
+            - TARGET_HOST=api
+            - TARGET_PORT=3638
+        depends_on:
+            - api
+        volumes:
+            - /root/.ssh/tuns_ed25519:/root/.ssh/id_ed25519:ro
+        restart: always
+
+networks:
+    observability:
+        external: true
+        name: observability

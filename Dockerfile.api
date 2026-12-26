@@ -1,0 +1,32 @@
+FROM node:26.12.1-trixie AS build
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+COPY apps/api/package.json apps/api/
+COPY packages/engine/package.json packages/engine/
+COPY packages/protocol/package.json packages/protocol/
+
+RUN npm ci --workspace=@uno/api
+
+COPY tsconfig.base.json ./
+COPY apps/api/ apps/api/
+COPY packages/ packages/
+
+RUN npm run build --workspace=@uno/api
+
+FROM node:26.12.1-trixie-slim
+ARG SOURCE_VERSION=unknown
+ENV APP_ENV=production APP_VERSION=$SOURCE_VERSION
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /app/apps/api/dist/server.js dist/server.js
+
+USER node
+
+EXPOSE 3638
+
+CMD ["node", "dist/server.js"]

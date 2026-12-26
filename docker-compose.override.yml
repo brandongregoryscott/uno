@@ -1,0 +1,8 @@
+services:
+    tunnel:
+        profiles: ["tunnels"]
+
+networks:
+    observability:
+        external: false
+        name: ${COMPOSE_PROJECT_NAME:-uno}-observability-local

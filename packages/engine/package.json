@@ -1,0 +1,19 @@
+{
+    "description": "Pure rules engine for the card game Uno",
+    "type": "module",
+    "dependencies": {
+        "lodash-es": "4.17.23"
+    },
+    "devDependencies": {
+        "@types/lodash-es": "4.17.12"
+    },
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "name": "@uno/engine",
+    "private": true,
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    },
+    "version": "0.0.0"
+}

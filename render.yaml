@@ -1,0 +1,18 @@
+services:
+    - type: web
+      name: uno-web
+
+      autoDeploy: true
+      branch: main
+      buildCommand: npm ci && npm run build --workspace=@uno/web
+      runtime: static
+      staticPublishPath: apps/web/dist
+      domains:
+          - uno.brandonscott.me
+      envVars:
+          - key: VITE_API_URL
+            value: https://bscott-uno-api.tuns.sh
+      routes:
+          - type: rewrite
+            source: /*
+            destination: /index.html

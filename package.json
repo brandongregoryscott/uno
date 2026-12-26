@@ -1,0 +1,55 @@
+{
+    "description": "Multiplayer web version of the card game Uno",
+    "type": "module",
+    "devDependencies": {
+        "@eslint/compat": "2.1.1",
+        "@stylistic/eslint-plugin": "5.10.0",
+        "@types/node": "26.6.5",
+        "@vitest/eslint-plugin": "1.6.28",
+        "eslint": "10.16.0",
+        "eslint-plugin-collation": "1.27.0",
+        "eslint-plugin-import-x": "4.18.1",
+        "eslint-plugin-package-json": "1.4.0",
+        "eslint-plugin-perfectionist": "5.13.0",
+        "eslint-plugin-react": "7.37.5",
+        "eslint-plugin-react-hooks": "7.1.1",
+        "eslint-plugin-unicorn": "80.0.0",
+        "gagen": "0.8.0",
+        "jsonc-eslint-parser": "3.3.0",
+        "prettier": "3.9.10",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.72.0",
+        "vitest": "5.0.5"
+    },
+    "engines": {
+        "node": ">=26.12.1 <27"
+    },
+    "name": "uno",
+    "private": true,
+    "scripts": {
+        "build": "npm run build --workspaces --if-present",
+        "ci:check": "gagen --lint",
+        "ci:generate": "gagen",
+        "ci:lint": "eslint --config .github/eslint.config.mjs .github/workflows/*.mts",
+        "ci:typecheck": "tsc -p .github/tsconfig.json",
+        "ci:update-pins": "gagen --update-pins",
+        "format": "prettier --check \"**/*.{json,js,mjs,ts,tsx,md,yml}\"",
+        "format:fix": "prettier --write \"**/*.{json,js,mjs,ts,tsx,md,yml}\"",
+        "lint": "eslint . --max-warnings 0",
+        "lint:fix": "eslint . --max-warnings 0 --fix",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "typecheck": "npm run typecheck --workspaces --if-present"
+    },
+    "version": "0.0.0-development",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "packageManager": "npm@11.20.0",
+    "overrides": {
+        "eslint-plugin-react@7.37.5": {
+            "eslint": "$eslint"
+        }
+    }
+}
