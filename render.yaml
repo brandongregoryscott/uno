@@ -11,7 +11,7 @@ services:
           - uno.brandonscott.me
       envVars:
           - key: VITE_API_URL
-            value: https://bscott-uno-api.tuns.sh
+            value: https://uno-api.brandonscott.me
       routes:
           - type: rewrite
             source: /*
